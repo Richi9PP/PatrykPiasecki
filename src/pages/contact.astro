@@ -12,7 +12,7 @@ const channels = [
   },
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/patryk-piasecki',
+    value: 'linkedin.com/in/patryk-piasecki',
     href: CONTACT.linkedin,
     note: 'Roles, referrals, and the usual professional back-and-forth.',
   },
@@ -35,7 +35,7 @@ const channels = [
             Let's talk.
           </h1>
           <p class="max-w-[42ch] text-[15px] leading-relaxed text-muted">
-            Looking for a Data Scientist / ML Specialist, or want to talk about a
+            Hiring for data science, ML or AI work, or want to talk about a
             project? The fastest way to reach me is email — or pick whichever
             channel you prefer.
           </p>
@@ -50,18 +50,18 @@ const channels = [
                 rel={c.href.startsWith('http') ? 'noopener' : undefined}
                 data-reveal
                 style={`--reveal-delay: ${i * 70}ms`}
-                class="group grid grid-cols-1 gap-2 border-t border-line py-8 transition-colors last:border-b hover:bg-surface-alt sm:grid-cols-[140px_minmax(0,1fr)] sm:items-center sm:gap-8"
+                class="row-link group grid grid-cols-1 gap-2 border-t border-line py-8 last:border-b sm:grid-cols-[100px_minmax(0,1fr)] sm:items-center sm:gap-6"
               >
                 <span class="text-xs uppercase tracking-[0.08em] text-faint">{c.label}</span>
-                <div class="flex items-center justify-between gap-4">
-                  <div>
-                    <div class="break-words font-display text-[length:var(--text-h3)] font-medium text-navy-950 sm:whitespace-nowrap">
+                <div class="flex min-w-0 items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <div class="font-display text-[clamp(18px,2.1vw,26px)] font-medium tracking-[-0.01em] text-navy-950 [overflow-wrap:anywhere]">
                       {c.value}
                     </div>
                     <div class="mt-1 text-sm text-muted">{c.note}</div>
                   </div>
                   <svg
-                    class="h-4 w-4 shrink-0 text-line-strong transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy-950"
+                    class="h-4 w-4 shrink-0 text-faint transition-[color,transform] duration-200 ease-out-strong group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy-950 motion-reduce:transform-none"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"

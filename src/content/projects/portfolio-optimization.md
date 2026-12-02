@@ -1,11 +1,12 @@
 ---
 title: Portfolio Optimization with Simulated Annealing
-order: 4
+order: 13
 summary: A from-scratch optimizer that reweights a 20-stock S&P 500 portfolio to maximize the Sharpe ratio, using simulated annealing under real long-only constraints.
 tags: ['Python', 'Optimization', 'Quant finance']
 metric: 'Lifted Sharpe from 1.10 (equal-weight) to 1.82 · higher return at lower volatility'
 role: 'Quant project'
 year: '2026'
+areas: ['ml']
 ---
 
 ## Problem

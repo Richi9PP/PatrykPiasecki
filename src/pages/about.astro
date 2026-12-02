@@ -1,90 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import { EDUCATION, SKILLS, LEADERSHIP } from '../data/cv';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const facts = [
-  { label: 'Currently', value: 'Data & ML — DTC team, Warner Bros. Discovery' },
-  { label: 'Studying', value: 'MSc Data Analysis, SGH — grad. 2027' },
+  { label: 'Currently', value: 'Erasmus exchange, Grenoble IAE (Sep 2026 – Feb 2027)' },
+  { label: 'Studying', value: 'Master’s in Advanced Analytics – Big Data, SGH, 2027' },
   { label: 'Based in', value: 'Warsaw, Poland' },
-  { label: 'Languages', value: 'English C1 · German B1' },
-  { label: 'Focus', value: 'ML models + data products in production' },
+  { label: 'Languages', value: 'Polish · English C1 · German B1' },
+  { label: 'Focus', value: 'ML models, LLM agents and data products' },
 ];
+
+const wrap = 'mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-16';
+const columns = 'grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)] lg:gap-16';
+const heading =
+  'font-display text-[length:var(--text-h3)] font-medium leading-[1.15] tracking-[-0.012em] text-navy-950';
 ---
 
-<BaseLayout title="About" description="Patryk Piasecki — data scientist and builder in Warsaw. Quant training from SGH, shipping data products at Warner Bros. Discovery and for real clients.">
-  <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-16">
+<BaseLayout title="About" description="Patryk Piasecki: master’s student in Big Data at SGH. Experience at Warner Bros. Discovery and KPMG, plus client products, ML and LLM agents.">
+  <section class="py-12 sm:py-20">
+    <div class={wrap}>
       <div class="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-20">
         <div>
           <p data-reveal class="mb-3 text-[13px] font-medium tracking-[0.02em] text-navy-500">About</p>
           <h1
             data-reveal
-            style="--reveal-delay: 90ms"
-            class="mb-8 font-display text-[length:var(--text-h2)] font-medium leading-[1.08] tracking-[-0.01em] text-navy-950"
+            style="--reveal-delay: 60ms"
+            class="mb-8 font-display text-[length:var(--text-h2)] font-medium leading-[1.08] tracking-[-0.018em] text-navy-950"
           >
             Quant by training,<br />builder by habit.
           </h1>
 
-          <div data-reveal style="--reveal-delay: 180ms" class="max-w-[62ch] space-y-5 text-[17px] leading-[1.75] text-muted">
+          <div data-reveal style="--reveal-delay: 120ms" class="max-w-[62ch] space-y-5 text-[17px] leading-[1.7] text-muted">
             <p>
-              I'm Patryk, a data person who likes to see things all the way
-              through. My training is quantitative, but I've never been content
-              to stop at a notebook. The part I care about is the last mile:
-              turning an analysis into something that runs, gets used, and
-              actually changes a decision. That instinct, pairing the rigor of
-              data science with the messiness of real business, is the thread
-              through everything here.
+              I’m Patryk, a data person who likes to see things all the way
+              through. I studied Quantitative Methods in Economics and
+              Information Systems at SGH Warsaw School of Economics, where I’m
+              now finishing a master’s in Advanced Analytics – Big Data. I spent
+              a semester at MCI Innsbruck, and this one I’m on exchange at
+              Grenoble IAE.
             </p>
             <p>
-              I studied Quantitative Methods in Economics and Information Systems
-              at SGH Warsaw School of Economics, where I'm now finishing a
-              master's in Data Analysis, graduating in 2027. A semester on
-              Erasmus at MCI Innsbruck got me hooked on working across borders,
-              and consulting sharpened the business side. I interned at KPMG and
-              helped lead one of Poland's largest consulting fairs, alongside
-              partners like Deloitte, Mastercard and KPMG. My bachelor's thesis,
-              a logistic-regression model in Python for type-2 diabetes risk, is
-              where statistics and real stakes first came together for me.
+              The part I care about is the last mile. At Eventowy Art I built a
+              real-time photo system for live corporate events and ran it on
+              site in Amsterdam. At Warner Bros. Discovery I turned repetitive
+              invoice review and SAP reconciliation into Python scripts. I’ve
+              also built websites directly with clients, and consulting at KPMG
+              sharpened the business side.
             </p>
             <p>
-              Since then I've built the habit of shipping. I've designed and
-              deployed production websites for real clients (a property-management
-              firm and an events company) with working, email-integrated forms,
-              not just mockups. At Warner Bros. Discovery, on the DTC team, I
-              wrote Python that automates invoice-review and SAP reconciliation
-              end to end, taking hours of manual checking out of the cycle. And I
-              keep the modelling sharp alongside it: A/B testing, survival
-              analysis, and classifiers validated properly, cross-validated so
-              the numbers I report are ones I can stand behind, not just quote.
+              Building LLM agents is my hobby: I like finding out how they behave
+              with real tools, and measuring where they fail. Alongside that I
+              keep the modelling sharp, from credit-risk scorecards and survival
+              analysis to A/B testing.
             </p>
             <p>
-              What I'm really after is the whole arc: a clean question, a model I
-              trust, and a product someone relies on. I do my best work in
-              international, fast-moving teams where data has to earn its keep.
-              Away from the screen, I'm usually on a board or in the mountains —
-              snowboarding, kitesurfing, or hiking somewhere with bad reception.
-              If you're building at the intersection of data and product, I'd
-              love to talk.
+              Away from the screen I’m usually on a board or in the mountains,
+              snowboarding, kitesurfing or hiking. I also follow the world
+              economy and the stock market.
             </p>
           </div>
 
-          <div class="mt-10 flex flex-wrap gap-6 text-sm">
-            <a
-              href={`${base}/work`}
-              class="inline-flex items-center gap-2 rounded-[2px] bg-navy-950 px-[22px] py-[13px] font-medium text-surface transition-[background-color,transform] duration-200 ease-out-strong hover:bg-navy-700 active:scale-[0.97]"
-            >
+          <div data-reveal class="mt-10 flex flex-wrap items-center gap-6">
+            <a href={`${base}/work`} class="btn-primary">
               See my work
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"></path>
               </svg>
             </a>
-            <a
-              href={`${base}/contact`}
-              class="self-center border-b border-line-strong pb-0.5 font-medium text-ink transition-colors hover:border-ink"
-            >
-              Get in touch
-            </a>
+            <a href={`${base}/contact`} class="link-line">Get in touch</a>
           </div>
         </div>
 
@@ -97,18 +83,74 @@ const facts = [
             height="866"
             class="mb-8 w-full max-w-[340px]"
           />
-          <dl class="border-t border-line">
+          <dl class="border-b border-line">
             {
               facts.map((fact, i) => (
-                <div data-reveal style={`--reveal-delay: ${i * 60}ms`} class="border-b border-line py-4">
-                  <dt class="mb-1.5 text-xs uppercase tracking-[0.08em] text-faint">
-                    {fact.label}
-                  </dt>
-                  <dd class="font-display text-[17px] text-navy-950">{fact.value}</dd>
+                <div data-reveal style={`--reveal-delay: ${i * 40}ms`} class="border-t border-line py-4">
+                  <dt class="mb-1.5 text-xs font-medium uppercase tracking-[0.08em] text-faint">{fact.label}</dt>
+                  <dd class="font-display text-[17px] leading-snug text-navy-950">{fact.value}</dd>
                 </div>
               ))
             }
           </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="py-12 sm:py-16">
+    <div class={`${wrap} ${columns}`}>
+      <h2 data-reveal class={heading}>Experience</h2>
+      <ExperienceList detailed />
+    </div>
+  </section>
+
+  <section id="education" class="py-12 sm:py-16">
+    <div class={`${wrap} ${columns}`}>
+      <h2 data-reveal class={heading}>Education</h2>
+      <ol class="border-b border-line">
+        {
+          EDUCATION.map((e) => (
+            <li data-reveal class="grid grid-cols-1 gap-2 border-t border-line py-6 md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
+              <p class="pt-1 text-[13px] tabular-nums tracking-[0.01em] text-faint">{e.period}</p>
+              <div>
+                <h3 class="font-display text-xl font-medium leading-snug tracking-[-0.008em] text-navy-950">{e.school}</h3>
+                {e.lines.map((line) => (
+                  <p class="mt-1.5 max-w-[62ch] text-[15px] leading-relaxed text-muted">{line}</p>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills" class="py-12 sm:py-16">
+    <div class={`${wrap} ${columns}`}>
+      <h2 data-reveal class={heading}>Skills</h2>
+      <dl class="border-b border-line">
+        {
+          SKILLS.map((s) => (
+            <div data-reveal class="grid grid-cols-1 gap-2 border-t border-line py-5 md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
+              <dt class="text-sm font-semibold text-navy-900">{s.group}</dt>
+              <dd class="max-w-[66ch] text-[15px] leading-relaxed text-muted">{s.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="leadership" class="py-12 sm:py-16">
+    <div class={`${wrap} ${columns}`}>
+      <h2 data-reveal class={heading}>Leadership</h2>
+      <div data-reveal class="grid grid-cols-1 gap-2 border-y border-line py-6 md:grid-cols-[170px_minmax(0,1fr)] md:gap-8">
+        <p class="pt-1 text-[13px] tabular-nums tracking-[0.01em] text-faint">{LEADERSHIP.period}</p>
+        <div>
+          <h3 class="font-display text-xl font-medium leading-snug tracking-[-0.008em] text-navy-950">{LEADERSHIP.org}</h3>
+          <p class="mt-0.5 text-sm font-medium text-navy-500">{LEADERSHIP.title}</p>
+          <p class="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-muted">{LEADERSHIP.text}</p>
         </div>
       </div>
     </div>

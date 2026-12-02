@@ -4,14 +4,16 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection('projects', ({ data }) => !data.draft);
-  return projects.map((project) => ({
+  const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: { project },
+    props: { project, next: projects[(i + 1) % projects.length] },
   }));
 }) satisfies GetStaticPaths;
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -22,7 +24,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="mx-auto max-w-[820px] px-5 sm:px-8">
       <a
         href={`${base}/work`}
-        class="mb-12 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+        class="-my-3 mb-9 inline-flex items-center gap-2 py-3 text-sm text-muted transition-[color,opacity] duration-150 hover:text-ink active:opacity-60"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 12H5M11 18l-6-6 6-6"></path>
@@ -31,9 +33,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </a>
 
       <p class="mb-4 text-[13px] font-medium tracking-[0.02em] text-navy-500">
-        {data.role} · {data.year}
+        {[data.role, data.year].filter(Boolean).join(' · ')}
       </p>
-      <h1 class="mb-6 font-display text-[length:var(--text-h2)] font-medium leading-[1.05] tracking-[-0.01em] text-navy-950">
+      <h1 class="mb-6 font-display text-[length:var(--text-h2)] font-medium leading-[1.06] tracking-[-0.018em] text-navy-950">
         {data.title}
       </h1>
       <p class="mb-8 max-w-[62ch] text-lg leading-relaxed text-muted">{data.summary}</p>
@@ -69,7 +71,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 href={data.liveUrl}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 font-medium text-navy-900 transition-opacity hover:opacity-70"
+                class="inline-flex items-center gap-1.5 font-medium text-navy-900 transition-opacity duration-150 hover:opacity-70 active:opacity-50"
               >
                 Live site
                 <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -82,7 +84,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 href={data.repoUrl}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 font-medium text-navy-900 transition-opacity hover:opacity-70"
+                class="inline-flex items-center gap-1.5 font-medium text-navy-900 transition-opacity duration-150 hover:opacity-70 active:opacity-50"
               >
                 Repository
                 <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -97,6 +99,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="prose-case">
         <Content />
       </div>
+
+      <a href={`${base}/work/${next.id}`} class="row-link group mt-16 flex items-center justify-between gap-6 border-y border-line py-6">
+        <span>
+          <span class="mb-1 block text-xs font-medium uppercase tracking-[0.08em] text-faint">Next project</span>
+          <span class="block font-display text-xl font-medium leading-snug text-navy-950">{next.data.title}</span>
+        </span>
+        <svg class="h-4 w-4 shrink-0 text-navy-950 transition-transform duration-200 ease-out-strong group-hover:translate-x-1 motion-reduce:transform-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
     </div>
   </article>
 </BaseLayout>

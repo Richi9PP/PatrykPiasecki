@@ -2,26 +2,26 @@
 import { NAV, SITE } from '../consts';
 const { pathname } = Astro.url;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const isActive = (href: string) =>
-  pathname === base + href || pathname === base + href + '/';
+const isActive = (href: string) => {
+  const target = base + href;
+  return pathname === target || pathname.startsWith(target + '/');
+};
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-sm">
+<header class="site-header sticky top-0 z-50">
   <div class="relative mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-16">
-    <div class="flex items-center justify-between py-4">
-      <a href={`${base}/`} class="font-display text-xl font-semibold tracking-tight">
+    <div class="flex items-center justify-between py-3 sm:py-4">
+      <a href={`${base}/`} class="font-display text-xl font-semibold tracking-tight transition-opacity duration-100 active:opacity-60">
         {SITE.name.split(' ')[0]}<span class="text-navy-500">.</span>
       </a>
 
-      <nav class="hidden gap-12 text-sm text-muted sm:flex">
+      <nav class="hidden gap-8 text-sm font-medium text-muted sm:flex" aria-label="Main">
         {
           NAV.map((item) => (
             <a
               href={`${base}${item.href}`}
-              class:list={[
-                'pb-0.5 transition-colors hover:text-ink',
-                isActive(item.href) && 'text-ink',
-              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="-my-2 border-b border-transparent py-2 transition-[color,border-color,opacity] duration-150 hover:text-ink active:opacity-60 aria-[current=page]:border-navy-900 aria-[current=page]:text-ink"
             >
               {item.label}
             </a>
@@ -29,12 +29,9 @@ const isActive = (href: string) =>
         }
       </nav>
 
-      <a
-        href={`${base}/contact`}
-        class="hidden items-center gap-1.5 border-b border-navy-900 pb-0.5 text-sm font-medium text-navy-900 transition-opacity hover:opacity-70 sm:inline-flex"
-      >
+      <a href={`${base}/contact`} class="link-line !hidden !gap-1.5 !border-navy-900 text-navy-900 sm:!inline-flex">
         Let's talk
-        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M7 17L17 7M17 7H8M17 7V16"></path>
         </svg>
       </a>
@@ -43,16 +40,16 @@ const isActive = (href: string) =>
       <button
         id="menu-toggle"
         type="button"
-        class="-mr-2 flex h-11 w-11 items-center justify-center text-navy-900 transition-transform duration-[160ms] ease-out-strong active:scale-[0.9] sm:hidden"
+        class="-mr-2 flex h-11 w-11 items-center justify-center text-navy-900 transition-transform duration-150 ease-out-strong active:scale-[0.92] sm:hidden"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
         <span class="relative block h-5 w-5">
-          <svg class="menu-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <svg class="menu-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
-          <svg class="menu-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <svg class="menu-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18"></path>
           </svg>
         </span>
@@ -62,34 +59,22 @@ const isActive = (href: string) =>
 </header>
 
 <!--
-  Overlays live OUTSIDE <header> on purpose: the header has a backdrop-filter,
-  which captures the containing block and compositing layer of any positioned
-  descendant. A panel nested inside it painted behind #main no matter its
-  z-index. As top-level fixed elements with no filtered ancestor, the scrim and
-  panel stack cleanly above the page. --nav-h (set in the script) positions the
-  panel flush under the sticky header.
+  Overlays live outside <header>: its backdrop-filter would capture the
+  containing block of any positioned descendant. The panel is solid on purpose —
+  one translucent surface should not stack on another.
 -->
-<!-- scrim: a light dim + reliable click-to-close target. The blur itself is
-     applied to #main/footer (see body.nav-open below), NOT via backdrop-filter
-     here — a backdrop-filter sibling mis-composites over the panel in Chrome. -->
 <div id="nav-scrim" class="nav-scrim fixed inset-0 z-40 sm:hidden" aria-hidden="true"></div>
 
-<!-- mobile menu panel -->
-<div
-  id="mobile-menu"
-  class="menu-panel fixed inset-x-0 z-[45] sm:hidden"
->
-  <nav class="border-b border-line bg-surface shadow-[0_16px_32px_oklch(0.2_0.045_258/0.1)]">
-    <ul class="mx-auto flex max-w-[1240px] flex-col divide-y divide-line px-5 sm:px-8 lg:px-16">
+<div id="mobile-menu" class="menu-panel fixed inset-x-0 z-[45] sm:hidden">
+  <nav class="border-b border-line bg-surface shadow-[0_16px_32px_oklch(0.2_0.045_258/0.14)]" aria-label="Mobile">
+    <ul class="mx-auto flex max-w-[1240px] flex-col divide-y divide-line px-5 sm:px-8">
       {
         NAV.map((item) => (
           <li>
             <a
               href={`${base}${item.href}`}
-              class:list={[
-                'flex items-center py-3.5 font-display text-lg text-navy-950 transition-colors',
-                isActive(item.href) ? 'text-navy-500' : 'hover:text-navy-500',
-              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class="flex items-center py-3.5 font-display text-lg text-navy-950 active:bg-surface-alt aria-[current=page]:text-navy-500"
             >
               {item.label}
             </a>
@@ -99,10 +84,11 @@ const isActive = (href: string) =>
       <li>
         <a
           href={`${base}/contact`}
-          class="flex items-center justify-between py-3.5 font-display text-lg font-medium text-navy-500"
+          aria-current={isActive('/contact') ? 'page' : undefined}
+          class="flex items-center justify-between py-3.5 font-display text-lg font-medium text-navy-500 active:bg-surface-alt"
         >
           Let's talk
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M7 17L17 7M17 7H8M17 7V16"></path>
           </svg>
         </a>
@@ -112,71 +98,61 @@ const isActive = (href: string) =>
 </div>
 
 <style>
-  /* Enter is slower and uses a strong ease-out (the user is watching this
-     happen); exit is quicker since it's just clearing the way. Two rules
-     instead of one shared transition so each direction can have its own
-     timing/curve, matching the asymmetric-enter/exit pattern. */
+  /*
+    The panel grows out of the button that opened it and goes back the same way.
+    Enter is a touch slower than exit. Transitions, so a second tap mid-flight
+    reverses from wherever it is.
+  */
   .menu-panel {
-    top: var(--nav-h, 64px);
+    top: var(--nav-h, 68px);
+    transform-origin: calc(100% - 2.25rem) top;
     opacity: 0;
+    transform: translateY(-8px) scale(0.97);
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity 100ms ease-out,
-      visibility 0ms linear 120ms;
+      opacity 150ms var(--ease-out-strong),
+      transform 150ms var(--ease-out-strong),
+      visibility 0ms linear 150ms;
   }
-
   .menu-panel.is-open {
-    visibility: visible;
     opacity: 1;
+    transform: none;
+    visibility: visible;
     pointer-events: auto;
     transition:
-      opacity 120ms ease-out,
-      visibility 0ms linear;
+      opacity 220ms var(--ease-out-strong),
+      transform 220ms var(--ease-out-strong),
+      visibility 0ms;
   }
 
-  /* Scrim is only a faint dim + click-to-close target; the blur lives on
-     #main/footer below. No backdrop-filter here (it would composite over the
-     panel in Chrome). */
+  /* dim to focus; also the tap-to-close target */
   .nav-scrim {
     opacity: 0;
     visibility: hidden;
-    background: oklch(0.5 0.04 258 / 0.12);
+    background: oklch(0.19 0.045 258 / 0.28);
     transition:
-      opacity 120ms ease-out,
-      visibility 0ms linear 120ms;
+      opacity 150ms ease-out,
+      visibility 0ms linear 150ms;
   }
-
   .nav-scrim.is-open {
     opacity: 1;
     visibility: visible;
     transition:
-      opacity 150ms ease-out,
-      visibility 0ms linear;
+      opacity 220ms ease-out,
+      visibility 0ms;
   }
 
-  /* The page (everything but the sticky header and the menu overlay) blurs
-     while the menu is open. The panel is a top-level fixed z-45 element, so it
-     paints above this filter layer instead of being trapped beneath it. */
-  :global(body.nav-open) :global(#main),
-  :global(body.nav-open) :global(footer) {
-    filter: blur(5px);
-    pointer-events: none;
-    transition: filter 150ms ease-out;
-  }
-
-  :global(body:not(.nav-open)) :global(#main),
-  :global(body:not(.nav-open)) :global(footer) {
-    transition: filter 120ms ease-out;
+  /* keyboard-initiated open/close happens at once */
+  .menu-panel[data-instant],
+  .menu-panel[data-instant] :global(li),
+  .nav-scrim[data-instant] {
+    transition: none !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .menu-panel {
       transform: none;
-      transition: opacity 100ms ease-out, visibility 0ms linear 100ms;
-    }
-    .menu-panel.is-open {
-      transition: opacity 120ms ease-out, visibility 0ms linear;
     }
   }
 </style>
@@ -185,7 +161,7 @@ const isActive = (href: string) =>
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
   const scrim = document.getElementById('nav-scrim');
-  const header = document.querySelector('header');
+  const header = document.querySelector<HTMLElement>('.site-header');
 
   // Pin the panel flush under the sticky header, whatever its measured height.
   const syncHeaderHeight = () => {
@@ -195,32 +171,43 @@ const isActive = (href: string) =>
   syncHeaderHeight();
   window.addEventListener('resize', syncHeaderHeight);
 
-  const setOpen = (open: boolean) => {
+  // Scroll edge: only show separation once content is actually under the bar.
+  const syncScrollEdge = () => header?.toggleAttribute('data-scrolled', window.scrollY > 4);
+  syncScrollEdge();
+  window.addEventListener('scroll', syncScrollEdge, { passive: true });
+
+  const isOpen = () => toggle?.getAttribute('aria-expanded') === 'true';
+
+  const setOpen = (open: boolean, instant = false) => {
     if (!toggle || !menu) return;
+    menu.toggleAttribute('data-instant', instant);
+    scrim?.toggleAttribute('data-instant', instant);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.classList.toggle('is-open', open);
     scrim?.classList.toggle('is-open', open);
-    document.body.classList.toggle('nav-open', open);
+    header?.toggleAttribute('data-menu-open', open);
     document.body.classList.toggle('overflow-hidden', open);
+    document.querySelectorAll<HTMLElement>('#main, footer').forEach((el) => (el.inert = open));
   };
 
-  toggle?.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
+  // detail === 0 means the click came from the keyboard
+  toggle?.addEventListener('click', (e) => setOpen(!isOpen(), e.detail === 0));
+  scrim?.addEventListener('click', () => setOpen(false));
 
-  // Close on Escape for keyboard users
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
+    if (e.key === 'Escape' && isOpen()) {
+      setOpen(false, true);
+      toggle?.focus();
     }
   });
 
-  // Close when tapping the blurred page behind the menu
-  document.addEventListener('click', (e) => {
-    if (toggle?.getAttribute('aria-expanded') !== 'true') return;
-    const target = e.target as Node;
-    if (menu?.contains(target) || toggle.contains(target)) return;
-    setOpen(false);
+  window.matchMedia('(min-width: 640px)').addEventListener('change', (e) => {
+    if (e.matches && isOpen()) setOpen(false, true);
+  });
+
+  // don't come back from the back/forward cache with the menu still open
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && isOpen()) setOpen(false, true);
   });
 </script>

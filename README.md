@@ -1,6 +1,6 @@
 # Patryk Piasecki — Portfolio
 
-Static portfolio site for a Data Scientist / ML Specialist. Built with
+Static portfolio site for data science, ML and AI work. Built with
 [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com),
 deployed to **GitHub Pages** — no backend, fully static.
 
@@ -15,6 +15,7 @@ deployed to **GitHub Pages** — no backend, fully static.
 ```
 src/
   consts.ts              # site metadata, nav, contact links, tech stack
+  data/cv.ts             # experience, education, skills, leadership
   content.config.ts      # `projects` collection schema
   content/projects/*.md  # case studies → /work/<slug>
   styles/global.css      # Tailwind import + design tokens (@theme) + components
@@ -46,7 +47,8 @@ npm run preview  # serve the production build locally
 Drop a new markdown file in `src/content/projects/`. It appears automatically
 on `/work` and gets its own `/work/<slug>` page. Frontmatter fields are defined
 in `src/content.config.ts` (`title`, `order`, `summary`, `tags`, `metric`,
-`role`, `year`, optional `liveUrl` / `repoUrl`, `draft`).
+`role`, `areas`, optional `year` / `featured` / `liveUrl` / `repoUrl` / `draft`).
+`featured: true` puts a project on the home page.
 
 ## Deploy (GitHub Pages)
 

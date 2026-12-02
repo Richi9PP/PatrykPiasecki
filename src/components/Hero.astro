@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h1
           data-reveal
           style="--reveal-delay: 0ms"
-          class="mb-5 font-display text-[length:var(--text-hero)] font-medium leading-[0.98] tracking-[-0.02em] text-navy-950 sm:mb-6"
+          class="mb-5 font-display text-[length:var(--text-hero)] font-medium leading-[0.98] tracking-[-0.025em] text-navy-950 sm:mb-6"
         >
           Data, made<br /><em class="italic text-navy-500">decidable.</em>
         </h1>
@@ -48,26 +48,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           style="--reveal-delay: 110ms"
           class="mb-7 max-w-[46ch] text-base leading-relaxed text-muted sm:mb-8 sm:text-lg"
         >
-          I build models I can defend, and the systems that put them to work:
-          carefully validated classifiers, production client sites, and finance
-          workflows automated at Warner Bros. Discovery.
+          Master’s student in Advanced Analytics – Big Data at SGH. I build ML
+          models, LLM agents and the products around them: a real-time photo
+          system for live events, invoice automation at Warner Bros. Discovery.
         </p>
         <div data-reveal style="--reveal-delay: 200ms" class="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a
-            href={`${base}/work`}
-            class="inline-flex items-center gap-2 rounded-[2px] bg-navy-950 px-[22px] py-[13px] text-sm font-medium text-surface transition-[background-color,transform] duration-200 ease-out-strong hover:bg-navy-700 active:scale-[0.97]"
-          >
+          <a href={`${base}/work`} class="btn-primary">
             View selected work
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"></path>
             </svg>
           </a>
-          <a
-            href={`${base}/about`}
-            class="border-b border-line-strong pb-0.5 text-sm font-medium text-ink transition-colors hover:border-ink"
-          >
-            About me
-          </a>
+          <a href={`${base}/about`} class="link-line">About me</a>
         </div>
       </div>
 
@@ -108,7 +100,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           class="absolute bottom-[10%] left-[-6%] z-20 flex items-center gap-2 rounded-[2px] border border-line-strong bg-surface px-3.5 py-2.5 text-xs font-medium text-navy-900 shadow-[0_4px_12px_oklch(0.2_0.045_258/0.08)] md:left-[-10%]"
         >
           <span class="h-[7px] w-[7px] shrink-0 rounded-full bg-navy-500"></span>
-          WBD — DTC Team
+          Grenoble IAE · until 02.2027
         </div>
         </div>
       </div>
@@ -128,9 +120,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       class="mx-auto flex w-full max-w-[1240px] items-center justify-between px-5 py-3 text-xs tracking-[0.04em] text-faint sm:px-8 sm:py-4 lg:px-16"
     >
       <span>{SITE.location} · {new Date().getFullYear()}</span>
-      <a href="#work" class="inline-flex items-center gap-2 transition-colors hover:text-ink">
+      <a href="#work" class="-my-3 inline-flex items-center gap-2 py-3 transition-colors hover:text-ink active:text-ink">
         Scroll
-        <svg class="scroll-cue-arrow h-[11px] w-[11px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="h-[11px] w-[11px]" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 5v14M5 12l7 7 7-7"></path>
         </svg>
       </a>

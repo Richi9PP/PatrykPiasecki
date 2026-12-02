@@ -3,23 +3,43 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
+import { AREAS } from '../../consts';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+
+const filters = [{ id: 'all', label: 'All' }, ...AREAS];
 ---
 
-<BaseLayout title="Work" description="Selected data science and full-stack projects by Patryk Piasecki.">
-  <section class="py-16 sm:py-24">
+<BaseLayout title="Work" description="LLM agent, machine learning, analytics and engineering projects by Patryk Piasecki.">
+  <section class="py-12 sm:py-20">
     <div class="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-16">
       <SectionHead
         kicker="Work"
         title="Selected projects."
-        desc="Credit risk, quant finance, machine learning, and shipped products — presented as proof, not marketing."
+        desc="Client products, personal builds and university work. Each page says which is which."
       />
-      <div class="flex flex-col">
+
+      <div class="project-filter -mx-5 mb-8 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:-mx-1 sm:px-1">
+        <div class="segments" role="group" aria-label="Filter projects by area">
+          {
+            filters.map((f) => (
+              <button type="button" class="segment" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+                {f.label}
+              </button>
+            ))
+          }
+          <div class="segments-active" aria-hidden="true">
+            {filters.map((f) => <span class="segment">{f.label}</span>)}
+          </div>
+        </div>
+      </div>
+      <p id="filter-status" class="sr-only" aria-live="polite"></p>
+
+      <div id="project-list" class="flex flex-col border-b border-line">
         {
           projects.map((project, i) => (
             <ProjectRow
@@ -28,6 +48,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
               tags={project.data.tags}
               metric={project.data.metric}
               href={`${base}/work/${project.id}`}
+              areas={project.data.areas}
             />
           ))
         }
@@ -35,3 +56,80 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* the filter does nothing without script, so don't offer it */
+  :global(html:not(.js)) .project-filter {
+    display: none;
+  }
+</style>
+
+<script>
+  const group = document.querySelector<HTMLElement>('.segments');
+  const overlay = group?.querySelector<HTMLElement>('.segments-active');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+  const list = document.getElementById('project-list');
+  const rows = [...document.querySelectorAll<HTMLElement>('#project-list [data-areas]')];
+  const status = document.getElementById('filter-status');
+
+  const moveHighlight = (animate: boolean) => {
+    const active = buttons.find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (!group || !overlay || !active) return;
+    const left = active.offsetLeft;
+    const right = group.offsetWidth - left - active.offsetWidth;
+    overlay.classList.toggle('is-animated', animate);
+    overlay.style.clipPath = `inset(0 ${right}px 0 ${left}px round 999px)`;
+  };
+
+  const apply = (id: string, animate: boolean) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    moveHighlight(animate);
+
+    let shown = 0;
+    for (const row of rows) {
+      const match = id === 'all' || row.dataset.areas!.split(' ').includes(id);
+      row.hidden = !match;
+      if (!match) continue;
+      shown += 1;
+      row.querySelector('[data-num]')!.textContent = String(shown).padStart(2, '0');
+      // after a filter change the scroll-in stagger would only be in the way
+      if (animate) {
+        row.style.setProperty('--reveal-delay', '0ms');
+        row.classList.add('is-revealed');
+      }
+    }
+    if (status) status.textContent = `${shown} projects shown`;
+
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // a little blur bridges the swap between the two lists
+      list?.animate(
+        [{ opacity: 0.4, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }],
+        { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+      );
+    }
+  };
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', (e) => {
+      const id = button.dataset.filter!;
+      // keyboard activation (detail === 0) switches without animation
+      apply(id, e.detail !== 0);
+      if (e.detail === 0) {
+        rows.forEach((row) => row.classList.add('is-revealed'));
+      }
+      const url = new URL(location.href);
+      if (id === 'all') url.searchParams.delete('area');
+      else url.searchParams.set('area', id);
+      history.replaceState(null, '', url);
+      button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }),
+  );
+
+  const initial = new URL(location.href).searchParams.get('area');
+  if (initial && buttons.some((b) => b.dataset.filter === initial)) apply(initial, false);
+  else moveHighlight(false);
+
+  // re-measure once the web font has settled, and whenever the layout changes
+  document.fonts?.ready.then(() => moveHighlight(false));
+  if (group) new ResizeObserver(() => moveHighlight(false)).observe(group);
+</script>
